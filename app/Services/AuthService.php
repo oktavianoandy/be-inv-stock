@@ -22,17 +22,20 @@ class AuthService
         $maxAttemps = 10;
         $this->rateLimiter->check($ip, $maxAttemps);
 
+        $email = $request->validated('email');
+        $password = $request->validated('password');
+
         $user = User::query()->select('id', 'nama', 'email', 'password')
-            ->where('email', $request->email)
+            ->where('email', $email)
             ->where('status', 'active')
             ->first();
 
-        if (!$user || !Hash::check($request->password, $user['password'])) {
+        if (!$user || !Hash::check($password, $user['password'])) {
             $this->rateLimiter->hit($ip);
 
             Log::error('login failed: ', [
                 'error' => 'The provided credentials are incorrect.',
-                'email' => $request->email
+                'email' => $email
             ]);
 
             throw ValidationException::withMessages([

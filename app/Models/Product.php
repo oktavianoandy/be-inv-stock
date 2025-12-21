@@ -32,7 +32,7 @@ class Product extends Model
         });
     }
 
-    public function scopeFilterKategori(Builder $query, ?string $kategori)
+    public function scopeFilterByKategori(Builder $query, ?string $kategori)
     {
         return $query->when(
             $kategori,
@@ -41,7 +41,7 @@ class Product extends Model
         );
     }
 
-    public function scopeFilterStatus(Builder $query, ?string $status)
+    public function scopeFilterByStatus(Builder $query, ?string $status)
     {
         return $query->when(
             $status,

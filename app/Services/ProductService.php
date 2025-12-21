@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Http\Requests\Product\ProductRequest;
 use App\Models\Product;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -31,11 +30,27 @@ class ProductService
             'created_at'
         ])
             ->searchByNameAndCode($search)
-            ->filterKategori($kategori)
-            ->filterStatus($status)
+            ->filterByKategori($kategori)
+            ->filterByStatus($status)
             ->orderByParam($orderBy);
 
         return $query->paginate($limit);
+    }
+
+    public function getSelectProducts(Request $request)
+    {
+        $search = $request->query('search');
+        $limit = $request->query('limit') ?? 10;
+
+        $query = Product::select([
+            'id',
+            'nama_produk',
+            'kode_produk',
+        ])
+            ->searchByNameAndCode($search)
+            ->filterByStatus('active');
+
+        return $query->simplePaginate($limit);
     }
 
     public function doStore($request): array

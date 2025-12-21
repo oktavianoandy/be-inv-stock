@@ -18,11 +18,11 @@ class CategoryController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): JsonResponse
+    public function select(Request $request): JsonResponse
     {
         Log::info('attemp to get category data', ['query_params' => $request->query()]);
 
-        $result = $this->categoryService->getDropdownCategory($request);
+        $result = $this->categoryService->getSelectCategory($request);
         Log::info('get category data success');
         return response()->json([
             'message' => 'Data retrieved successfully!',

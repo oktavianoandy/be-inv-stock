@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class CategoryService
 {
-    public function getDropdownCategory(Request $request)
+    public function getSelectCategory(Request $request)
     {
         $search = $request->query('search');
         $limit = $request->query('limit') ?? 10;
