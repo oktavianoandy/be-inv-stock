@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 100);
+            $table->string('nama', 100);
             $table->string('email', 100);
             $table->string('password');
             $table->string('role', 30);
