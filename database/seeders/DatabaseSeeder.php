@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             ProductSeeder::class,
             LocationSeeder::class,
             ProductLocationSeeder::class,
+            ProductMutationSeeder::class,
         ]);
     }
 }
