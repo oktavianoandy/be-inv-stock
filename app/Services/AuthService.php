@@ -19,7 +19,7 @@ class AuthService
     public function doLogin(LoginRequest $request): array
     {
         $ip = $request->ip();
-        $maxAttemps = 5;
+        $maxAttemps = 10;
         $this->rateLimiter->check($ip, $maxAttemps);
 
         $user = User::query()->select('id', 'nama', 'email', 'password')
@@ -48,7 +48,6 @@ class AuthService
         $this->rateLimiter->hit($ip);
 
         return [
-            'message' => 'Berhasil masuk!',
             'data' => [
                 'nama' => $user['nama'],
                 'email' => $user['email'],
@@ -59,11 +58,8 @@ class AuthService
         ];
     }
 
-    public function doLogout(Request $request): array
+    public function doLogout(Request $request): void
     {
         $request->user()->currentAccessToken()->delete();
-        return [
-            'message' => 'Berhasil logout!',
-        ];
     }
 }

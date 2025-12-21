@@ -18,24 +18,28 @@ class LocationSeeder extends Seeder
                 'nama_lokasi' => 'Gudang Utama',
                 'kode_lokasi' => 'LOC-001',
                 'keterangan' => 'Gudang penyimpanan utama',
+                'alamat' => 'JL. Lorem 1',
                 'status' => 'active',
             ],
             [
                 'nama_lokasi' => 'Gudang Cabang A',
                 'kode_lokasi' => 'LOC-002',
                 'keterangan' => 'Gudang cabang wilayah A',
+                'alamat' => 'JL. Lorem 1',
                 'status' => 'active',
             ],
             [
                 'nama_lokasi' => 'Gudang Cabang B',
                 'kode_lokasi' => 'LOC-003',
                 'keterangan' => 'Gudang cabang wilayah B',
+                'alamat' => 'JL. Lorem 1',
                 'status' => 'active',
             ],
             [
                 'nama_lokasi' => 'Etalase Toko',
                 'kode_lokasi' => 'LOC-004',
                 'keterangan' => 'Lokasi display produk di toko',
+                'alamat' => 'JL. Lorem 1',
                 'status' => 'inactive',
             ],
         ];

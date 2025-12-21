@@ -20,17 +20,22 @@ class AuthController extends Controller
     {
         Log::info('attemp login: ', ['email' => $request->email]);
 
-        $result = $this->authService->doLogin($request);
+        $result = $this->authService->doLogin($request->validated());
         Log::info('login success: ', ['email' => $request->email]);
-        return response()->json($result, 200);
+        return response()->json([
+            'message' => 'Berhasil logout!',
+            'data' => $result
+        ], 200);
     }
 
     public function logout(Request $request)
     {
         Log::info('attemp logout: ', ['email' => $request->user()->email]);
 
-        $result = $this->authService->doLogout($request);
-        Log::info('logout success',);
-        return response()->json($result, 200);
+        $this->authService->doLogout($request);
+        Log::info('logout success', );
+        return response()->json([
+            'message' => 'Berhasil logout!'
+        ], 200);
     }
 }

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('nama_lokasi', 100);
             $table->string('kode_lokasi', 15);
             $table->string('keterangan', 255);
+            $table->string('alamat', 255);
             $table->string('status', length: 10)->default('active');
 
             $table->timestamp('created_at')->nullable()->default(now());

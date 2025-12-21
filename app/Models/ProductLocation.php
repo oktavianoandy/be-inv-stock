@@ -14,5 +14,8 @@ class ProductLocation extends Model
         'product_id',
         'location_id',
         'stok',
+        'created_by',
+        'updated_by',
+        'deleted_by'
     ];
 }

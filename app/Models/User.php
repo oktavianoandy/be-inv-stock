@@ -24,6 +24,9 @@ class User extends Authenticatable
         'nama',
         'email',
         'password',
+        'created_by',
+        'updated_by',
+        'deleted_by'
     ];
 
     /**

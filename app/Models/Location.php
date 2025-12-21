@@ -15,5 +15,8 @@ class Location extends Model
         'kode_lokasi',
         'keterangan',
         'status',
+        'created_by',
+        'updated_by',
+        'deleted_by'
     ];
 }

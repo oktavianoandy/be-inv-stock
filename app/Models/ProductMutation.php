@@ -17,5 +17,8 @@ class ProductMutation extends Model
         'keterangan',
         'user_id',
         'product_location_id',
+        'created_by',
+        'updated_by',
+        'deleted_by'
     ];
 }
