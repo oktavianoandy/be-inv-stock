@@ -24,6 +24,13 @@ class Product extends Model
         'deleted_by'
     ];
 
+    public function locations()
+    {
+        return $this->belongsToMany(Location::class, 'product_locations', 'product_id', 'location_id')
+            ->withPivot('stok');
+    }
+
+
     public function scopeSearchByNameAndCode(Builder $query, ?string $search)
     {
         return $query->when($search, function ($q) use ($search) {

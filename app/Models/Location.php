@@ -23,6 +23,15 @@ class Location extends Model
         'deleted_by'
     ];
 
+    public function products()
+    {
+        return $this->belongsToMany(
+            Product::class,
+            'product_locations',
+            'location_id',
+            'product_id'
+        );
+    }
 
     public function scopeSearchByNameAndCode(Builder $query, ?string $search)
     {
