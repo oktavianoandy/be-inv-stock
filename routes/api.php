@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductLocationController;
+use App\Http\Controllers\ProductMutationController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -54,8 +55,15 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix('product-locations')->group(function () {
         Route::get('/', [ProductLocationController::class, 'index']);
+        Route::get('/select', [ProductLocationController::class, 'select']);
         Route::post('/', [ProductLocationController::class, 'store']);
         Route::delete('/{id}', [ProductLocationController::class, 'destroy']);
+    });
+
+    Route::prefix('product-mutations')->group(function () {
+        Route::get('/', [ProductMutationController::class, 'index']);
+        Route::post('/', [ProductMutationController::class, 'store']);
+        Route::delete('/{id}', [ProductMutationController::class, 'destroy']);
     });
 });
 

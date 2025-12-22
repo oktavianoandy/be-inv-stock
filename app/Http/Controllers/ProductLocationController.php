@@ -54,6 +54,18 @@ class ProductLocationController extends Controller
         ], 200);
     }
 
+    public function select(Request $request): JsonResponse
+    {
+        Log::info('attemp to get select products location data', ['query_params' => $request->query()]);
+
+        $result = $this->productLocationService->getAllSelect($request);
+        Log::info('get select products location data success');
+        return response()->json([
+            'message' => 'Data retrieved successfully!',
+            'data' => $result
+        ], 200);
+    }
+
     /**
      * Store a newly created resource in storage.
      */

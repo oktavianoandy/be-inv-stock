@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Http\Requests\ProductLocation\ProductLocationRequest;
 use App\Models\ProductMutation;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
@@ -62,6 +61,26 @@ class ProductLocationService
             ->where('location_id', $locationId)
             ->filterByProduk($produk)
             ->paginate($limit);
+    }
+
+    public function getAllSelect(Request $request)
+    {
+        $lokasi = $request->query('lokasi');
+        $produk = $request->query('produk');
+        $limit = $request->query('limit');
+
+        return ProductLocation::select(['id', 'product_id', 'location_id'])
+            ->with([
+                'product' => function ($q) {
+                    $q->select('products.id', 'nama_produk', 'kode_produk');
+                },
+                'location' => function ($q) {
+                    $q->select('locations.id', 'nama_lokasi', 'kode_lokasi', 'keterangan', 'alamat');
+                }
+            ])
+            ->filterByProduk($produk)
+            ->filterByLokasi($lokasi)
+            ->simplePaginate($limit);
     }
 
     public function doStore($request, $userId): void
