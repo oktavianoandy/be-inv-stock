@@ -1,0 +1,10 @@
+openapi: 3.0.3
+info:
+  title: Inventory Stock API
+  description: API untuk sistem inventory
+  version: 1.0.0
+
+servers:
+  - url: https://be-inv-stock.test
+
+paths: {}

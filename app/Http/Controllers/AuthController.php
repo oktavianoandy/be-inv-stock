@@ -23,7 +23,7 @@ class AuthController extends Controller
         $result = $this->authService->doLogin($request);
         Log::info('login success: ', ['email' => $request->email]);
         return response()->json([
-            'message' => 'Berhasil logout!',
+            'message' => 'Berhasil login!',
             'data' => $result
         ], 200);
     }
