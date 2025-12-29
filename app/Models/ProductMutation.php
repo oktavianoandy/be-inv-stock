@@ -43,7 +43,7 @@ class ProductMutation extends Model
     public function scopeSearchByKeterangan(Builder $query, ?string $search)
     {
         return $query->when($search, function ($q) use ($search) {
-            $q->where('product_mutations.keterangan', 'like', "%{$search}%");
+            $q->where('product_mutations.keterangan', 'like', "{$search}%");
         });
     }
 

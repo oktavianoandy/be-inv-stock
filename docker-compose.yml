@@ -30,10 +30,10 @@ services:
     container_name: laravel_db
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: laravel
+      MYSQL_DATABASE: inv_stock
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_PASSWORD: secret
-      MYSQL_USER: laravel
+      MYSQL_PASSWORD:
+      MYSQL_USER: root
     ports:
       - "3306:3306"
     volumes:

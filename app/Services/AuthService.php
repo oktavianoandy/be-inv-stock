@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enum\Status;
 use Hash;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -25,9 +26,9 @@ class AuthService
         $email = $request->validated('email');
         $password = $request->validated('password');
 
-        $user = User::query()->select('id', 'nama', 'email', 'password')
+        $user = User::query()->select('id', 'nama', 'email', 'password', 'role')
             ->where('email', $email)
-            ->where('status', 'active')
+            ->where('status', Status::ACTIVE->value)
             ->first();
 
         if (!$user || !Hash::check($password, $user['password'])) {
@@ -45,6 +46,7 @@ class AuthService
 
         $token = $user->createToken(
             'be-inv-stock-api-token',
+            abilities:[$user->role],
             expiresAt: now()->addHours(4)
         );
 
@@ -52,6 +54,7 @@ class AuthService
 
         return [
             'data' => [
+                'id' => $user['id'],
                 'nama' => $user['nama'],
                 'email' => $user['email'],
                 'token' => $token->plainTextToken,

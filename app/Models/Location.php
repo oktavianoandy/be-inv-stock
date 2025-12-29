@@ -36,17 +36,17 @@ class Location extends Model
     public function scopeSearchByNameAndCode(Builder $query, ?string $search)
     {
         return $query->when($search, function ($q) use ($search) {
-            $q->where('nama_lokasi', 'like', "%{$search}%")
-                ->orWhere('kode_lokasi', 'like', "%{$search}%");
+            $q->where('nama_lokasi', 'like', "{$search}%")
+                ->orWhere('kode_lokasi', 'like', "{$search}%");
         });
     }
 
     public function scopeSearchByNameCodeAndAlamat(Builder $query, ?string $search)
     {
         return $query->when($search, function ($q) use ($search) {
-            $q->where('nama_lokasi', 'like', "%{$search}%")
-                ->orWhere('kode_lokasi', 'like', "%{$search}%")
-                ->orWhere('alamat', 'like', "%{$search}%");
+            $q->where('nama_lokasi', 'like', "{$search}%")
+                ->orWhere('kode_lokasi', 'like', "{$search}%")
+                ->orWhere('alamat', 'like', "{$search}%");
         });
     }
 

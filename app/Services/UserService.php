@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enum\Status;
 use App\Models\User;
 use Hash;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -32,6 +33,22 @@ class UserService
             ->orderByParam($orderBy);
 
         return $query->paginate($limit);
+    }
+
+    public function getSelectUsers(Request $request)
+    {
+        $search = $request->query('search');
+        $limit = $request->query('limit');
+
+        $query = User::select([
+            'id',
+            'nama',
+            'email',
+        ])
+            ->searchByNameAndEmail($search)
+            ->filterByStatus(Status::ACTIVE->value);
+
+        return $query->simplePaginate($limit);
     }
 
     public function getProfile(Request $request): array

@@ -33,7 +33,7 @@ class ProductLocationRequest extends FormRequest
                     ->whereNull('deleted_at');
             }),
             Rule::exists('products', 'id')
-                ->where('status', Status::ACTIVE)
+                ->where('status', Status::ACTIVE->value)
                 ->whereNull('deleted_at')
         ];
 
@@ -47,7 +47,7 @@ class ProductLocationRequest extends FormRequest
                     ->whereNull('deleted_at');
             }),
             Rule::exists('locations', 'id')
-                ->where('status', Status::ACTIVE)
+                ->where('status', Status::ACTIVE->value)
                 ->whereNull('deleted_at'),
         ];
 

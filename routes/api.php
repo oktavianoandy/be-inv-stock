@@ -7,7 +7,6 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductLocationController;
 use App\Http\Controllers\ProductMutationController;
 use App\Http\Controllers\UserController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -43,14 +42,15 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::prefix('users')->group(function () {
-        Route::get('/', [UserController::class, 'index']);
         Route::get('/profile', [UserController::class, 'profile']);
+        Route::get('/', [UserController::class, 'index']);
+        Route::get('/select', [UserController::class, 'select']);
         Route::post('/', [UserController::class, 'store']);
         Route::get('/{id}', [UserController::class, 'show']);
+        Route::delete('/{id}', [UserController::class, 'destroy']);
         Route::put('/{id}', [UserController::class, 'update']);
         Route::put('/{id}/password', [UserController::class, 'updatePassword']);
         Route::put('/{id}/reset-password', [UserController::class, 'resetPassword']);
-        Route::delete('/{id}', [UserController::class, 'destroy']);
     });
 
     Route::prefix('product-locations')->group(function () {

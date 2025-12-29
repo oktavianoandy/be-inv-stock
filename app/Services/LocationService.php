@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enum\Status;
 use App\Models\Location;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -44,7 +45,7 @@ class LocationService
             'kode_lokasi',
         ])
             ->searchByNameAndCode($search)
-            ->filterByStatus('active');
+            ->filterByStatus(Status::ACTIVE->value);
 
         return $query->simplePaginate($limit);
     }

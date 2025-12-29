@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enum\Status;
 use App\Models\Product;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -48,7 +49,7 @@ class ProductService
             'kode_produk',
         ])
             ->searchByNameAndCode($search)
-            ->filterByStatus('active');
+            ->filterByStatus(Status::ACTIVE->value);
 
         return $query->simplePaginate($limit);
     }

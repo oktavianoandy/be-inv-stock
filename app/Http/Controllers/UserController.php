@@ -32,6 +32,18 @@ class UserController extends Controller
         ], 200);
     }
 
+    public function select(Request $request): JsonResponse
+    {
+        Log::info('attemp to get select users data', ['query_params' => $request->query()]);
+
+        $result = $this->userService->getSelectUsers($request);
+        Log::info('get select users data success');
+        return response()->json([
+            'message' => 'Data retrieved successfully!',
+            'data' => $result
+        ], 200);
+    }
+
     public function profile(Request $request): JsonResponse
     {
         Log::info('attemp to get user profile');
@@ -115,11 +127,11 @@ class UserController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(UserRequest $request,  string $id): JsonResponse
+    public function destroy(Request $request, string $id): JsonResponse
     {
         Log::info('attemp to delete one user data', ['id' => $id]);
-        $result = $this->userService->deleteUser($request, $id);
 
+        $result = $this->userService->deleteUser($request, $id);
         Log::info('delete one user data success');
         return response()->json([
             'message' => "Data {$result} deleted successfully!",

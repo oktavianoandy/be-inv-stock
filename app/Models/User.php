@@ -58,8 +58,8 @@ class User extends Authenticatable
     public function scopeSearchByNameAndEmail(Builder $query, ?string $search)
     {
         return $query->when($search, function ($q) use ($search) {
-            $q->where('nama', 'like', "%{$search}%")
-                ->orWhere('email', 'like', "%{$search}%");
+            $q->where('nama', 'like', "{$search}%")
+                ->orWhere('email', 'like', "{$search}%");
         });
     }
 

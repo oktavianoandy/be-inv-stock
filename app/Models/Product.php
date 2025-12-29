@@ -34,8 +34,8 @@ class Product extends Model
     public function scopeSearchByNameAndCode(Builder $query, ?string $search)
     {
         return $query->when($search, function ($q) use ($search) {
-            $q->where('nama_produk', 'like', "%{$search}%")
-                ->orWhere('kode_produk', 'like', "%{$search}%");
+            $q->where('nama_produk', 'like', "{$search}%")
+                ->orWhere('kode_produk', 'like', "{$search}%");
         });
     }
 
